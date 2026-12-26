@@ -1,0 +1,14 @@
+{
+  "name": "orbit",
+  "version": "1.0.0",
+  "description": "Student opportunity directory and application planner",
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1"
+  },
+  "private": true
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "title": "Coca-Cola Scholars Program",
+    "org": "Coca-Cola Scholars Foundation",
+    "type": 1,
+    "url": "https://www.coca-colascholarsfoundation.org/apply/",
+    "topics": [
+      "Leadership",
+      "Community service"
+    ],
+    "level": "High school seniors",
+    "id": "coke"
+  },
+  {
+    "title": "NASA OSTEM Internships",
+    "org": "NASA",
+    "type": 2,
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/",
+    "topics": [
+      "Technology",
+      "Science"
+    ],
+    "level": "Seniors & college",
+    "id": "nasa"
+  },
+  {
+    "title": "CS50’s Intro to Computer Science",
+    "org": "Harvard University",
+    "type": 3,
+    "url": "https://cs50.harvard.edu/x/",
+    "topics": [
+      "Technology"
+    ],
+    "level": "All levels",
+    "id": "harvard"
+  },
+  {
+    "title": "Carson Scholarship",
+    "org": "Carson Scholars Fund",
+    "type": 1,
+    "url": "https://carsonscholars.org/for-students/",
+    "topics": [
+      "Community service",
+      "Leadership"
+    ],
+    "level": "Grades 4 to 11",
+    "id": "carson"
+  },
+  {
+    "title": "The Met Summer Internship",
+    "org": "The Metropolitan Museum of Art",
+    "type": 2,
+    "url": "https://www.metmuseum.org/opportunities/internships/summer-internships-for-high-school-students",
+    "topics": [
+      "History",
+      "Arts & writing",
+      "Career skills"
+    ],
+    "level": "Grades 10 & 11",
+    "id": "met"
+  },
+  {
+    "title": "NASA STEM Activities",
+    "org": "NASA",
+    "type": 3,
+    "url": "https://www.nasa.gov/learning-resources/for-students-grades-9-12/",
+    "topics": [
+      "Science",
+      "Technology"
+    ],
+    "level": "Grades 9 to 12",
+    "id": "space"
+  },
+  {
+    "title": "Smithsonian Internships",
+    "org": "Smithsonian Institution",
+    "type": 2,
+    "url": "https://internships.si.edu/",
+    "topics": [
+      "Arts & writing",
+      "Science",
+      "History"
+    ],
+    "level": "Varies by program",
+    "id": "si"
+  },
+  {
+    "title": "Portfolio Scholarships",
+    "org": "Scholastic Art & Writing Awards",
+    "type": 1,
+    "url": "https://www.artandwriting.org/scholarships/",
+    "topics": [
+      "Arts & writing"
+    ],
+    "level": "High school seniors",
+    "id": "awards"
+  },
+  {
+    "title": "Résumé & CV Writing Guide",
+    "org": "Purdue University Online Writing Lab",
+    "type": 3,
+    "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/index.html",
+    "topics": [
+      "Career skills",
+      "Arts & writing"
+    ],
+    "level": "All levels",
+    "id": "owl"
+  },
+  {
+    "title": "Cooke College Scholarship",
+    "org": "Jack Kent Cooke Foundation",
+    "type": 1,
+    "url": "https://www.jkcf.org/our-scholarships/college-scholarship-program/",
+    "topics": [
+      "Leadership",
+      "Financial aid"
+    ],
+    "level": "High school seniors",
+    "id": "cooke"
+  },
+  {
+    "title": "Summer Internship Program",
+    "org": "National Institutes of Health",
+    "type": 2,
+    "url": "https://www.training.nih.gov/research-training/pb/sip/",
+    "topics": [
+      "Science",
+      "Health"
+    ],
+    "level": "Seniors & college",
+    "id": "nih"
+  },
+  {
+    "title": "MIT OpenCourseWare",
+    "org": "Massachusetts Institute of Technology",
+    "type": 3,
+    "url": "https://ocw.mit.edu/",
+    "topics": [
+      "Science",
+      "Technology",
+      "Arts & writing",
+      "History"
+    ],
+    "level": "All levels",
+    "id": "mit"
+  },
+  {
+    "title": "The Gates Scholarship",
+    "org": "The Gates Scholarship",
+    "type": 1,
+    "url": "https://www.thegatesscholarship.org/scholarship/",
+    "topics": [
+      "Financial aid",
+      "Leadership"
+    ],
+    "level": "High school seniors",
+    "id": "gates"
+  },
+  {
+    "title": "Library of Congress Internships",
+    "org": "Library of Congress",
+    "type": 2,
+    "url": "https://www.loc.gov/internships-and-fellowships/",
+    "topics": [
+      "History",
+      "Arts & writing",
+      "Technology"
+    ],
+    "level": "Varies by program",
+    "id": "loc"
+  },
+  {
+    "title": "Pay for College",
+    "org": "College Board BigFuture",
+    "type": 3,
+    "url": "https://bigfuture.collegeboard.org/pay-for-college",
+    "topics": [
+      "Financial aid"
+    ],
+    "level": "All levels",
+    "id": "college"
+  }
+]

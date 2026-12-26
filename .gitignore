@@ -1,0 +1,15 @@
+node_modules/
+.deps/
+.cache/
+.models/
+*.gguf
+*.onnx
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
