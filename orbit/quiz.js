@@ -92,7 +92,7 @@ function advance(){
   if(++step<questions.length){drawQuestion();return}
   data.profile=draft;data.onboarding="done";persist();
   showDirectory();
-  notify(hasPreferences()?"Your personalized results are ready":"Showing all opportunities");
+  notify(hasPreferences()?"Preferences saved":"Showing all opportunities");
 }
 quiz.oninput=syncActions;
 quiz.onchange=syncActions;

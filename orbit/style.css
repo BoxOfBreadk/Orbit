@@ -295,3 +295,35 @@ nav svg{width:17px}
 }
 
 #hero:before,.intro:after{background-image:url(data:image/png;base64,@@sky@@)}
+
+/* Retrieval status and linked evidence */
+#webPanel{margin-bottom:18px}
+.web-line,.web-line span,.evidence h3,.source-link,.web-logo{display:flex;align-items:center;gap:8px}
+.web-line{justify-content:space-between;font-size:14px;color:var(--gray);line-height:1.5}
+.web-line button{flex:none;font-size:14px;min-height:32px}
+.web-line svg,.evidence svg,.web-logo svg{color:var(--blue)}
+.evidence{display:grid;grid-template-columns:minmax(0,1fr);border-radius:18px;border:1px solid #ccdcfc;background:#eff5ff;margin-top:13px;padding:22px 24px;gap:26px;overflow-wrap:anywhere}
+.evidence:has(.followup){grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.evidence h3{font-size:14px;color:#224ba9;margin-bottom:10px}
+.evidence blockquote,.evidence p{font-size:16px;line-height:1.54;margin:0;letter-spacing:-.01em}
+.followup{border-left:1px solid #cdddf6;padding-left:26px}
+.source-link{display:inline-flex;font-size:14px;line-height:1.4;text-align:left;color:#1c4fc9;margin-top:12px;justify-content:flex-start;overflow-wrap:anywhere}
+.source-link:hover{text-decoration:underline}
+.source-link svg{width:16px;height:16px}
+.catalog-title,.waiting{grid-column:1/-1;margin:12px 0 0}
+.waiting{text-align:center;color:var(--gray);padding:35px 0}
+.web-card,.modal{overflow-wrap:anywhere}
+.web-logo{justify-content:center;background:#eaf2ff}
+.web-logo svg{width:27px;height:27px}
+.web-card .org{margin-bottom:12px}
+.passage{font-size:14px;line-height:1.55;color:#364765;margin-bottom:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+p.checked{margin-top:auto;font-size:13px;color:#536789;line-height:1.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){#webPanel[aria-busy=true] .web-line svg{animation:spin .9s linear infinite}}
+@media(max-width:740px){
+.evidence:has(.followup){grid-template-columns:minmax(0,1fr)}
+.evidence{padding:17px;gap:15px}
+.followup{border:0;border-top:1px solid #cdddf6;padding:15px 0 0}
+.evidence blockquote,.evidence p{font-size:15px}
+.web-line{flex-wrap:wrap}
+}

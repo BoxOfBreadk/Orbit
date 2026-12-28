@@ -4,13 +4,13 @@ Orbit helps students find scholarships, internships and learning resources, then
 
 ## Try it
 
-Open Orbit.html in a modern browser. The catalog, styles, font and graphics are included in the file. Internet access is only needed for the provider links. If your computer blocks local HTML or local storage, run `python3 -m http.server 3000` in the folder containing Orbit.html and visit `http://localhost:3000/Orbit.html`.
+For web matches, follow the [server setup](../README.md#run-orbit-with-web-search). For the offline demo, open Orbit.html in a modern browser. The catalog, styles, font and graphics are included in the file. Internet access is only needed for the provider links. If your computer blocks local HTML or local storage, run `python3 -m http.server 3000` in the folder containing Orbit.html and visit `http://localhost:3000/Orbit.html`.
 
 ## First visit
 
 The five-step quiz asks about school level, opportunity types, interests, skills to develop and newsletter frequency. Students can go back, skip questions or leave the quiz. Answers take effect on the final step. Reopen it with **My profile → Edit quiz answers** or **Take the quiz** after skipping. Profiles with saved answers, bookmarks or checklists from the earlier prototype can open the quiz from the same menu.
 
-The prototype uses browser storage. It does not register accounts, collect email addresses, send newsletters or contact an AI service. The newsletter choice is a preference only.
+The prototype uses browser storage. It does not register accounts, collect email addresses, send newsletters. The newsletter choice is a preference only. In server mode, Orbit uses local AI models and checks selected online sources. See retrieval.js for the browser integration.
 
 ## One-minute Cosmo Hacks demo
 
@@ -25,7 +25,7 @@ The prototype uses browser storage. It does not register accounts, collect email
 The orbit folder contains the source. Run `npm ci` there with Node.js installed, then `npm run build`. The build writes Orbit.html one directory above the source folder.
 
 - Edit catalog entries in data.js. Keep each ID stable and unique. Types 1, 2 and 3 are scholarships, internships and learning resources. Each prep field links to another entry by ID. Check the levelFit function when adding a new level.
-- Update app.js for search, matching, saved items and checklists. Edit quiz.js to change the questions and skill mappings. Matching prioritizes school level compatibility and preferred opportunity types, then counts interest, skill and level matches. Programs with variable requirements are kept visible. The directory uses trusted local catalog data. Sanitize all fields before adapting it to external submissions.
+- Update app.js for search, matching, saved items and checklists. Edit quiz.js to change the questions and skill mappings. Matching prioritizes school level compatibility and preferred opportunity types, then counts interest, skill and level matches. Programs with variable requirements are kept visible. Web results are validated and escaped separately in retrieval.js. Bookmark and plan records keep a snapshot of the relevant source.
 - Change the layout in index.tpl and style.css. build.cjs embeds images, font and icons in the HTML file.
 - The optional smoke test uses Python Playwright and Chromium. Run `python3 orbit/test.py` from the folder with Orbit.html after installing those tools.
 

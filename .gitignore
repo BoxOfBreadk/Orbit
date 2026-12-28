@@ -1,7 +1,7 @@
-node_modules/
-.deps/
-.cache/
-.models/
+node_modules
+.deps
+.cache
+.models
 *.gguf
 *.onnx
 __pycache__/

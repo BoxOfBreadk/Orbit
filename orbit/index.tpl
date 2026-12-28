@@ -28,7 +28,7 @@
       </div>
     </div>
   </div>
-  <p class="storage"><i data-i="lock-key"></i><span>Answers stay in this browser. You can change them in My profile.</span></p>
+  <p class="storage"><i data-i="lock-key"></i><span>Your profile is saved here. Orbit uses your level, goals, interests and skills for web searches.</span></p>
 </main>
 <div id="directory" hidden>
 <header><div class="container top">
@@ -43,8 +43,8 @@
 <main class="container">
 <section id="hero">
 <h1>Explore opportunities</h1>
-<p>Find scholarships, internships, and free learning resources.</p>
-<div id="search" role="search"><i data-i="magnifying-glass"></i><input type="search" aria-label="Search opportunities" id="query" placeholder="Search by keyword, interest, or organization" autocomplete="off"><button id="runSearch" type="button" class="primary">Search</button></div>
+<p>Find scholarships, internships, and learning resources.</p>
+<div id="search" role="search"><i data-i="magnifying-glass"></i><input type="search" aria-label="Search opportunities" id="query" maxlength="200" placeholder="Search by keyword, interest, or organization" autocomplete="off"><button id="runSearch" type="button" class="primary">Search</button></div>
 </section>
 <section id="heading" hidden></section>
 <section class="toolbar">
@@ -60,9 +60,10 @@
 <select id="sort" aria-label="Sort opportunities"><option>Featured</option><option>For you</option><option>Deadline</option><option>A to Z</option></select></label>
 </div>
 </section>
+<section id="webPanel" aria-label="Web search" aria-live="polite" hidden></section>
 <div id="summary" role="status"></div>
 <div id="results"></div>
-<footer>U.S.-focused directory · Check each provider’s website for current dates and eligibility. <button id="about">About Orbit</button></footer>
+<footer>Check each provider’s website for current dates and eligibility. <button id="about">About Orbit</button></footer>
 </main>
 </div>
 <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
@@ -70,8 +71,10 @@
 <script>
 const icons=@@icons@@, logos=@@logos@@;
 @@data@@
+@@retrieval@@
 @@js@@
 @@quiz@@
+connectSearch();
 </script>
 <!--
 @@licenses@@

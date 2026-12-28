@@ -48,10 +48,12 @@ def index(rows):
 def tokens(text):
     return set(re.findall(r'[a-z0-9]{2,}',text.lower()))-set('in and the a by to for at are from is of me find an want need how where do my can what am with on any that or students student high school programs program opportunity opportunities scholarships scholarship internships internship resources course courses learning resource learn looking college get would like best about as available who show which'.split())
 current=index(web.base)
+indexed_at=0
 def rebuild():
-    global current
+    global current,indexed_at
     web.refresh()
     current=index(web.entries)
+    indexed_at=web.loaded
     print('Indexed',len(current[0]),'pages',flush=True)
 if __name__=='__main__':
     rebuild()
@@ -65,7 +67,20 @@ def deadline(text):
         try:dates.append(datetime.datetime.strptime(f'{m[1][:3]} {m[2]} {m[3]}','%b %d %Y').date())
         except ValueError:pass
     return min(dates) if dates else None
-def page(row):
+def conflicts(text,kind,level,query):
+    """Reject explicit exclusions before choosing the most relevant passage."""
+    if kind==3:
+        return bool(re.search('beginner|no prior|no experience',query,re.I)
+                    and re.search(r'not (?:for )?beginners|(?<!no )prior (?:programming )?experience (?:is )?required',text,re.I))
+    if not level or level=='College':return False
+    if re.search(r'high school (?:students|seniors) (?:are |may )?not (?:eligible|apply)|not eligible[^.]{0,300}high school (?:students|seniors)',text,re.I):
+        return True
+    if re.search('high school',text,re.I):return False
+    return bool(re.search(
+        r'(?:open to|must be|only accepts) (?:current |enrolled |full.time )*(?:undergraduate|college|graduate) (?:students|seniors|juniors)|undergraduate students only',
+        text,re.I))
+
+def page(row,level='',query=''):
     url=row['url']
     content,stamp=web.get(url)
     tree=html.fromstring(content,parser=html.HTMLParser(encoding='utf-8',no_network=True))
@@ -74,6 +89,7 @@ def page(row):
     root=(tree.xpath('//main|//*[@role="main"]') or [tree])[0]
     raw=web.clean(' '.join(root.itertext()))[:45000]
     if len(raw)<190 or re.search(r'just a moment|verify you are human|access denied|page not found|client challenge|enable javascript to view|captcha challenge',raw[:550],re.I):return
+    if conflicts(raw,row['kind'],level,query):return
     due=None
     if row['kind']!=3:
         if 'may not currently be accepting' in raw.lower():return
@@ -83,7 +99,7 @@ def page(row):
     passages=[]
     for el in root.xpath('.//p|.//li[not(.//li)]|.//dd|.//div[not(*)]'):
         text=web.clean(' '.join(el.itertext()))
-        if len(text)<50 or len(text)>2300 or re.search(r'cookie|privacy policy|all rights reserved|skip to |javascript|log in|powered by|share this|sign in to|feedback|browser|@|ignore (?:previous|all)|language model|\bprompt\b|accessibility|^copyright|open in new|we use |https?:',text,re.I):continue
+        if len(text)<50 or len(text)>2300 or re.search(r'cookie|privacy policy|all rights reserved|external websites|terms and conditions|please be advised|not responsible for|skip to |javascript|log in|powered by|share this|sign in to|feedback|browser|@|ignore (?:previous|all)|language model|\bprompt\b|accessibility|^copyright|open in new|we use |https?:',text,re.I):continue
         if text not in passages:passages.append(text[:440])
         if len(passages)>=36:break
     if not passages:return
@@ -91,6 +107,9 @@ def page(row):
         passages=[p for p in passages if not re.search('you may also like|[0-9],000 no essay|scholarships.com|sign up|sweepstakes',p,re.I)]
         if not passages:return
     heading=next((web.clean(h.text_content()) for h in root.xpath('.//h1') if 7<=len(web.clean(h.text_content()))<=125 and 'search form' not in h.text_content().lower()),row['title'])
+    if web.host(url)=='ocw.mit.edu' and not row['id']:
+        title=web.clean(tree.xpath('string(//title)')).split('|')[0].strip()
+        if 8<=len(title)<=140:row={**row,'title':title}
     if web.host(url)=='www.scholarships.com' and heading!=row['title']:row={**row,'title':heading}
     if not row['id'] and len(heading.split())>2 and re.search(r'\b(internships?|scholarship|fund|fellowship|award|course)\b',heading,re.I):row={**row,'title':heading}
     return row,passages,stamp,str(due) if due else None
@@ -110,6 +129,8 @@ def shortlist(q,kind,p):
         matrix=np.vstack([matrix,embed(extra)])
         words=words+[tokens(t) for t in extra]
     category=wanted(q,kind)
+    if not q and not kind and p['goals']:
+        category=[i for i in range(1,4) if kinds[i] in p['goals']] or category
     personal=' '.join([p['level'],*p['topics'],*p['skills'],*p['goals']])
     req=q or personal or 'student opportunities'
     qvec,pvec=embed([req,personal or req])
@@ -148,7 +169,7 @@ def shortlist(q,kind,p):
 pool=ThreadPoolExecutor(max_workers=7)
 def retrieve(q,kind,p):
     chosen,qvec,req,mode=shortlist(q,kind,p)
-    jobs={pool.submit(page,r):s for s,r in chosen}
+    jobs={pool.submit(page,r,p["level"],q):s for s,r in chosen}
     done,pending=wait(jobs,timeout=6)
     for f in pending:f.cancel()
     candidates=[]
@@ -169,23 +190,24 @@ def retrieve(q,kind,p):
         for i in sorted(range(len(candidates)),key=lambda i:-sims[i]):
             f,r,stamp,due,t=candidates[i]
             if f in seen:continue
-            seen.add(f)
             if q and tokens(q):
                 # Preserve named organizations and rare subject terms.
                 evidence=tokens(key_text(r)+' '+t+' '+r['url'])
                 specific=tokens(q)-set('apply near us usa deadlines deadline eligibility eligible scholarships paid free beginner beginners students freshmen recent graduates junior senior summer online money opportunities seeking need after international open new all only currently for options application interested'.split())
                 if specific and not specific&evidence and sims[i]<.50:continue
                 if any(name in tokens(q) and name not in evidence for name in ['nasa','unicef','smithsonian','harvard','mit','nih','google','python','stem','microsoft']):continue
-            if re.search('beginner|no prior|no experience',q,re.I) and re.search('not beginners|prior .{0,25}required',t,re.I):continue
-            if p['level'] and p['level']!='College' and re.search('not eligible.{0,300}high school|undergraduate students only',t,re.I):continue
+            seen.add(f)
             cut=max(t.rfind('. ',0,300),t.rfind('! ',0,300))+1
             snippet=t if len(t)<302 else t[:cut] if cut>85 else t[:295].rsplit(' ',1)[0]+'…'
             h=web.host(r['url'])
             output.append(dict(title=r['title'],url=r['url'],kind=r['kind'],source=h,excerpt=snippet,checked=int(stamp),due=due,score=jobs[f]+float(sims[i])*.65,
                directory=h=='www.scholarships.com',id=r['id']))
-    output.sort(key=lambda x:-x.pop('score'))
+    output.sort(key=lambda x:(-x['score'],x['url']))
+    for result in output:del result['score']
     unique={}
-    for r in output:unique.setdefault(re.sub(r'[^a-z0-9]','',r['title'].lower()),r)
+    for r in output:
+        key=(r['source'],re.sub(r'[^a-z0-9]','',r['title'].lower()))
+        unique.setdefault(key,r)
     return list(unique.values())[:4],mode
 
 llm=None
